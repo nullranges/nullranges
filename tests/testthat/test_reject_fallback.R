@@ -1,7 +1,7 @@
 library(nullranges)
 
 ## rejectSample() takes the pool's kde bandwidth from poolBandwidth() only
-## while kdeVersionsPinned() is TRUE (ks 1.15.3 and KernSmooth 2.23-27), and
+## while kdeVersionsPinned() is TRUE (ks >= 1.15.3 and KernSmooth >= 2.23-26), and
 ## otherwise lets ks::kde() pick it. These tests run each call on both paths,
 ## the second with kdeVersionsPinned() mocked to FALSE, and require identical
 ## values or errors, warnings, .Random.seed afterwards and every density
@@ -58,7 +58,7 @@ skipUnlessPinned <- function() {
   loadNamespace("ks")
   loadNamespace("KernSmooth")
   skip_if_not(kdeVersionsPinned(),
-              "ks 1.15.3 and KernSmooth 2.23-27 not loaded: no fast path")
+              "ks >= 1.15.3 and KernSmooth >= 2.23-26 not loaded: no fast path")
 }
 
 test_that("the mocked version check makes poolBandwidth decline", {

@@ -140,8 +140,13 @@ static SEXP logit_impl(SEXP x, SEXP ycode, SEXP s_eps, SEXP s_maxit,
 	 * overwrites rsd before reading it */
 	double *dr = rsd;
 
-	int n_thr = 1;
 #ifdef _OPENMP
+	/* n_thr is declared only under _OPENMP: it is read only by the
+	 * omp pragmas below, which are ignored without OpenMP, and so it
+	 * was an unused variable (-Wunused-variable) on such builds, e.g.
+	 * R on macOS. Found by Claude (Anthropic) while building the
+	 * package. */
+	int n_thr = 1;
 	if (N >= LOGIT_PAR_MIN && n_threads > 1) {
 		n_thr = omp_get_max_threads();
 		if (n_thr > n_threads)

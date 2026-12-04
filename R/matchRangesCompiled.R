@@ -102,7 +102,8 @@ nnMatch_compiled <- function(fps, pps, replace) {
 # same R call or the same double operations, but fewer passes over x: one
 # quantile() for both quartiles, one mean(), and the binning of the scaled
 # scores in C without storing them (dpik's first, unread binning is
-# dropped). Checked against ks 1.15.3 and KernSmooth 2.23-27 only.
+# dropped). Checked against ks 1.15.3 with KernSmooth 2.23-26 and 2.23-27;
+# used with those or later versions (see kdeVersionsPinned()).
 # @param x numeric vector of scores.
 # @param q x's quartiles, quantile(x, c(1/4, 3/4), names = FALSE), when the
 #   caller has them; NULL to compute them here.
@@ -142,15 +143,21 @@ poolBandwidth <- function(x, q = NULL, range.x = NULL) {
   scalest * del0 * (1/(psi4hat * n))^(1/5)
 }
 
-# Whether the ks and KernSmooth that poolBandwidth() was checked against
-# are the ones loaded
-# @return TRUE when ks 1.15.3 and KernSmooth 2.23-27 are loaded, else FALSE
-#   (poolBandwidth() then returns NULL and ks::kde() picks its bandwidth).
+# Whether the loaded ks and KernSmooth are at least the versions that
+# poolBandwidth() was checked against. This was an exact match on ks 1.15.3
+# and KernSmooth 2.23-27, which turned the fast path (and its tests) off for
+# other releases, e.g. KernSmooth 2.23-26, where the bandwidth is identical;
+# it is now a minimum, and test_reject_fallback.R, which runs wherever this
+# is TRUE, compares the fast path to ks::kde()'s own bandwidth so that a
+# later release that changes it fails the tests.
+# @return TRUE when ks >= 1.15.3 and KernSmooth >= 2.23-26 are loaded, else
+#   FALSE (poolBandwidth() then returns NULL and ks::kde() picks its
+#   bandwidth).
 # @noRd
 kdeVersionsPinned <- function() {
   isNamespaceLoaded("ks") && isNamespaceLoaded("KernSmooth") &&
-    identical(unname(getNamespaceVersion("ks")), "1.15.3") &&
-    identical(unname(getNamespaceVersion("KernSmooth")), "2.23-27")
+    package_version(getNamespaceVersion("ks")) >= "1.15.3" &&
+    package_version(getNamespaceVersion("KernSmooth")) >= "2.23-26"
 }
 
 # Type 7 quantiles from one selection over x

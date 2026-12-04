@@ -1,3 +1,20 @@
+# nullranges 1.21.2
+
+* `bootRanges()` and `matchRanges()` now use compiled C code by
+  default, for faster block bootstrapping and covariate matching
+  (contributed by Jacob Schreiber via the auto-optimize tool).
+  Results and the random number stream are the same as the R code,
+  so seeded results are unchanged. Set `compiledCode = FALSE` to run
+  the R code only. Inputs the compiled code does not support run the
+  R code automatically.
+* The package now contains compiled code. On Linux and Windows the
+  compiled code can use multiple threads via OpenMP, following
+  `data.table::getDTthreads()`, and it uses one thread inside forked
+  processes (e.g. `mclapply`).
+* The fast path for `matchRanges(method = "rejection")` now works
+  with ks >= 1.15.3 and KernSmooth >= 2.23-26 instead of only
+  exactly ks 1.15.3 and KernSmooth 2.23-27.
+
 # nullranges 1.19.2
 
 * Trimming boot vignette 

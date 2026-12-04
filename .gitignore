@@ -6,3 +6,6 @@ vignettes/*.html
 vignettes/*_cache
 vignettes/*_files
 docs
+src/*.o
+src/*.so
+src/*.dll

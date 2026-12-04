@@ -280,9 +280,12 @@ test_that("each replicate is the one-replicate call that follows the ones before
                strand = rep(c("+", "-"), 250), seqlengths = sl)
   y$score <- seq_along(y)
   cuts <- c(1L, 1236L, seq(1236L + 2469L, 50000L, by = 2469L), 50001L)
-  seg <- c(GRanges("chr1", IRanges(head(cuts, -1), end = tail(cuts, -1) - 1L)),
-           GRanges("chr2", IRanges(head(cuts, -1), end = tail(cuts, -1) - 1L)))
-  seqlengths(seg) <- sl
+  ## one GRanges() call: c() of a chr1-only and a chr2-only GRanges warned
+  ## that the objects have no sequence levels in common
+  nseg <- length(cuts) - 1L
+  seg <- GRanges(rep(names(sl), each = nseg),
+                 IRanges(rep(head(cuts, -1), 2), end = rep(tail(cuts, -1) - 1L, 2)),
+                 seqlengths = sl)
   seg$state <- rep(c(1L, 2L), length.out = length(seg))
   expectReplicatesInTurn(list(y, 1234.5, seg = seg, proportionLength = FALSE),
                          "fractional blockLength")
