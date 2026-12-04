@@ -1,4 +1,4 @@
-pandoc: '3.10'
+pandoc: '3.14'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
@@ -8,7 +8,7 @@ articles:
   matching_pool_set: matching_pool_set.html
   matchRanges: matchRanges.html
   nullranges: nullranges.html
-last_built: 2026-08-20T14:37Z
+last_built: 2026-12-04T19:54Z
 urls:
   reference: https://nullranges.github.io/nullranges/reference
   article: https://nullranges.github.io/nullranges/articles
